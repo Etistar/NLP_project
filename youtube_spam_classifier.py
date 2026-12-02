@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-NLP project — YouTube spam comment classifier (Shakira / Waka Waka).
+NLP project — YouTube spam comment classifier (Eminem / Love The Way You Lie).
 
-Dataset: UCI YouTube Spam Collection, file Youtube05-Shakira.csv
+Dataset: UCI YouTube Spam Collection, file Youtube04-Eminem.csv
 Model: Bag of words + TF-IDF + Multinomial Naive Bayes
 
 The steps follow the assignment order:
@@ -42,7 +42,7 @@ from sklearn.model_selection import cross_val_score
 from sklearn.naive_bayes import MultinomialNB
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_PATH = os.path.join(BASE_DIR, "Youtube05-Shakira.csv")
+DATA_PATH = os.path.join(BASE_DIR, "Youtube04-Eminem.csv")
 
 # Fixed seed so the shuffle (and therefore the scores) stay the same
 # every time the script is presented.
@@ -345,12 +345,12 @@ def main():
     # ------------------------------------------------------------------
     print_header("11. Six new comments")
     new_comments = [
-        ("legitimate", "Waka Waka still gives me chills, best World Cup song ever."),
-        ("legitimate", "Shakira's voice is so unique, I replay this video every week."),
-        ("legitimate", "Watching this in 2026 with my kids and the song never gets old."),
-        ("legitimate", "The dance in this video is incredible. Love the energy."),
-        ("spam", "Check out my channel and subscribe for a free iPhone http://bit.ly/free-iphone-now"),
-        ("spam", "Earn cash from home, click www.fastcash-prize.biz and follow my channel."),
+        ("legitimate", "Eminem and Rihanna sound perfect together. I love this song."),
+        ("legitimate", "Love The Way You Lie is still one of the best songs ever."),
+        ("legitimate", "Watching this in 2026 and the song never gets old."),
+        ("legitimate", "The story in this video is powerful and the beat is incredible."),
+        ("spam", "Check out my rapping video and subscribe to my channel http://bit.ly/free-views-now"),
+        ("spam", "Help me get subscribers, visit www.fastcash-prize.biz and follow my channel."),
     ]
 
     cleaned_new = [preprocess(text) for _, text in new_comments]
@@ -380,7 +380,7 @@ def main():
     # ------------------------------------------------------------------
     print_header("12. Conclusions")
     print(
-        "The Shakira file has {} comments and is almost balanced "
+        "The Eminem file has {} comments "
         "({} legitimate, {} spam).".format(
             len(df), int(class_counts.get(0, 0)), int(class_counts.get(1, 0))
         )
@@ -410,8 +410,8 @@ def main():
     )
     print(
         "Spam comments in this file are usually self-promotion "
-        "(channel, subscribe, check, a link). Legitimate comments talk about "
-        "the song, Shakira, and the World Cup. That is what the word lists above show."
+        "(a channel, a subscribe request, or a link). Legitimate comments talk about "
+        "Eminem, Rihanna, and the song. The two word lists above are the model's version of that split."
     )
 
 
