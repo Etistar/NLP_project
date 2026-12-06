@@ -156,3 +156,20 @@ The model is cautious about links and subscription language, and it still makes 
 ## 11. Note on the order of the steps
 
 The assignment builds the bag of words and the TF-IDF weights before the split. The vocabulary and the IDF statistics therefore also see the test texts. The test labels are used only to score the confusion matrix. A stricter pipeline would fit `CountVectorizer` and `TfidfTransformer` on the 336 training comments only. This project follows the order written in the assignment.
+
+## Optional validation check
+
+Run `python validation_check.py` to repeat the evaluation with the same
+336 training and 112 test comments. The pipeline fits the vocabulary and TF-IDF
+weights inside each training fold. For the final test, it learns those
+features from all 336 training comments before predicting the 112 test labels.
+
+| Evaluation | Mean 5-fold accuracy | Test accuracy |
+| --- | ---: | ---: |
+| Feature fitting on all comments | 87.49% | 89.29% |
+| Feature fitting inside each training split | 86.89% | 87.50% |
+
+With training-only feature fitting, the test predictions included 36 legitimate
+comments kept, 12 incorrectly flagged, 2 spam comments missed, and 62 caught.
+Both runs retain duplicate comments, so repeated text can still appear across
+splits.
