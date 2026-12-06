@@ -374,7 +374,55 @@ def main():
         print("Comment    :", text)
         print("Cleaned    :", cleaned_new[index])
     print("\nNew comments classified correctly: {}/{}".format(correct, len(new_comments)))
-
+    # ------------------------------------------------------------------
+    # Additional comment testing
+    # ------------------------------------------------------------------
+    print_header("11B. Additional comment testing")
+    
+    additional_comments = [
+        ("legitimate", "Eminem's lyrics are still meaningful after all these years."),
+        ("legitimate", "Rihanna's voice makes this song unforgettable."),
+        ("legitimate", "This video deserves millions of views."),
+        ("legitimate", "I subscribed to Eminem's official channel years ago."),
+        ("spam", "Subscribe to my channel and get 1,000 free followers!"),
+        ("spam", "Earn money from home. Visit my profile for details!"),
+    ]
+    
+    cleaned_additional = [preprocess(text) for _, text in additional_comments]
+    
+    X_additional_counts = count_vectorizer.transform(cleaned_additional)
+    X_additional = tfidf_transformer.transform(X_additional_counts)
+    
+    X_additional_frame = pd.DataFrame(
+        X_additional.toarray(), columns=feature_names
+    )
+    
+    additional_pred = classifier.predict(X_additional_frame)
+    additional_proba = classifier.predict_proba(X_additional_frame)
+    
+    additional_correct = 0
+    
+    for index, ((expected, text), prediction) in enumerate(
+        zip(additional_comments, additional_pred)
+    ):
+        predicted_name = label_name[int(prediction)]
+        spam_probability = float(additional_proba[index][1])
+        match = predicted_name == expected
+        additional_correct += int(match)
+    
+        print("\nExpected   :", expected)
+        print("Predicted  :", predicted_name)
+        print("Spam probability: {:.1f}%".format(100 * spam_probability))
+        print("Match      :", "yes" if match else "NO")
+        print("Comment    :", text)
+        print("Cleaned    :", cleaned_additional[index])
+    
+    additional_accuracy = additional_correct / len(additional_comments) * 100
+    
+    print("\nAdditional comments classified correctly: {}/{}".format(
+        additional_correct, len(additional_comments)
+    ))
+    print("Additional testing accuracy: {:.2f}%".format(additional_accuracy))
     # ------------------------------------------------------------------
     # 12. Conclusions
     # ------------------------------------------------------------------
@@ -413,7 +461,20 @@ def main():
         "(a channel, a subscribe request, or a link). Legitimate comments talk about "
         "Eminem, Rihanna, and the song. The two word lists above are the model's version of that split."
     )
-
+    print("On the 6 additional comments, the model got {}/{} ({:.2f}%).".format(
+    additional_correct, len(additional_comments), additional_accuracy
+    ))
+    
+    total_correct = correct + additional_correct
+    total_comments = len(new_comments) + len(additional_comments)
+    
+    print("Combined comment testing: {}/{} ({:.2f}%).".format(
+        total_correct, total_comments,
+        total_correct / total_comments * 100
+    ))
+    
+    print("Legitimate comments containing words such as subscribe and channel "
+          "may be incorrectly classified as spam.")
 
 if __name__ == "__main__":
     main()
