@@ -136,6 +136,8 @@ The assignment numbers bag of words and TF-IDF before the split, so the vocabula
 | --- | --- |
 | `youtube_spam_classifier.py` | the full pipeline, one section per requirement |
 | `Youtube04-Eminem.csv` | the group's data |
-| `report.md` | the written report of results and conclusions |
+| `report.md` | the same report, in Markdown |
+| `Report - YouTube Spam Classifier.docx` | the report to hand in, in Word |
+| `Slides - YouTube Spam Classifier.pptx` | the 12 slides for the 10-minute demo |
 | `requirements.txt` | pandas, numpy, nltk, scikit-learn |
 | `README.md` | this explanation |
