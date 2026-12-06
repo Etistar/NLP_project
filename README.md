@@ -112,6 +112,17 @@ Legitimate words: `fox`, `megan`, `charli`, `lost`, `best`, `billion`, `ever`, `
 
 The fourth sentence is a real reaction, but `video` is a spam word in this file, so the bag-of-words model flags it. Full discussion is in `report.md`.
 
+## Data visualization
+
+Four charts are generated using Matplotlib to help explain the dataset and model performance:
+
+- **Comment distribution:** Compares 203 legitimate and 245 spam comments.
+- **Average comment length:** Shows that spam comments are approximately four times longer than legitimate comments.
+- **Cross-validation accuracy:** Displays the accuracy of each fold and the mean accuracy of 87.49%.
+- **Confusion matrix:** Visualizes correct and incorrect predictions on the test dataset.
+
+The visualizations use the existing calculated results without changing the preprocessing, model training, or prediction accuracy.
+
 ## What to say in the conclusion
 
 Spam here is self-promotion: check, subscribe, channel, playlist, link. Real comments talk about the song and the artists. Test accuracy is 89.29%, close to the 87.49% cross-validation mean. The model still blocks some real comments, and it cannot tell “the story in this video” from “check out this video” once both are reduced to the stem `video`.
@@ -139,5 +150,5 @@ The assignment numbers bag of words and TF-IDF before the split, so the vocabula
 | `report.md` | the same report, in Markdown |
 | `Report - YouTube Spam Classifier.docx` | the report to hand in, in Word |
 | `Slides - YouTube Spam Classifier.pptx` | the 12 slides for the 10-minute demo |
-| `requirements.txt` | pandas, numpy, nltk, scikit-learn |
+| `requirements.txt` | pandas, numpy, nltk, scikit-learn, matplotlib |
 | `README.md` | this explanation |

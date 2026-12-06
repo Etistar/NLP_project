@@ -33,11 +33,12 @@ if hasattr(sys.stdout, "reconfigure"):
 import nltk
 import numpy as np
 import pandas as pd
+import matplotlib.pyplot as plt
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 from nltk.tokenize import word_tokenize
 from sklearn.feature_extraction.text import CountVectorizer, TfidfTransformer
-from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay
 from sklearn.model_selection import cross_val_score
 from sklearn.naive_bayes import MultinomialNB
 
@@ -154,7 +155,15 @@ def main():
             100 * class_counts.get(1, 0) / len(df)
         )
     )
-
+    # Visualization 1: Distribution of legitimate and spam comments
+    plt.figure(figsize=(7, 5))
+    plt.bar(["Legitimate", "Spam"], class_counts.values,
+            color=["steelblue", "orange"])
+    plt.title("YouTube Comment Distribution")
+    plt.xlabel("Comment Class")
+    plt.ylabel("Number of Comments")
+    plt.tight_layout()
+    plt.show()
     print("\nDuplicate CONTENT values:", int(df["CONTENT"].duplicated().sum()))
     print("Duplicate COMMENT_ID values:", int(df["COMMENT_ID"].duplicated().sum()))
 
@@ -162,8 +171,17 @@ def main():
     print("\nComment length in characters:")
     print(lengths.describe().round(1).to_string())
     print("\nMean length by class:")
-    print(df.assign(length=lengths).groupby("CLASS")["length"].mean().round(1).to_string())
-
+    mean_lengths = df.assign(length=lengths).groupby("CLASS")["length"].mean()
+    print(mean_lengths.round(1).to_string())
+    # Visualization 2: Average comment length by class
+    plt.figure(figsize=(7, 5))
+    plt.bar(["Legitimate", "Spam"], mean_lengths.values,
+            color=["steelblue", "orange"])
+    plt.title("Average Comment Length by Class")
+    plt.xlabel("Comment Class")
+    plt.ylabel("Average Number of Characters")
+    plt.tight_layout()
+    plt.show()
     print("\nExample of a legitimate comment (CLASS 0):")
     print(df.loc[df["CLASS"] == 0, "CONTENT"].iloc[0])
     print("\nExample of a spam comment (CLASS 1):")
@@ -307,7 +325,20 @@ def main():
     print("Mean accuracy: {:.4f} ({:.2f}%)".format(
         fold_scores.mean(), 100 * fold_scores.mean()
     ))
-
+    # Visualization 3: Cross-validation accuracy
+    plt.figure(figsize=(8, 5))
+    plt.bar(range(1, 6), fold_scores * 100, color="steelblue")
+    plt.axhline(y=fold_scores.mean() * 100,
+                color="red", linestyle="--",
+                label="Mean accuracy")
+    plt.title("5-Fold Cross-Validation Accuracy")
+    plt.xlabel("Fold")
+    plt.ylabel("Accuracy (%)")
+    plt.xticks(range(1, 6))
+    plt.ylim(0, 100)
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
     # ------------------------------------------------------------------
     # 10. Test set: confusion matrix and accuracy
     # Matrix layout (labels 0 then 1):
@@ -324,6 +355,15 @@ def main():
     print(matrix)
     true_negative, false_positive = matrix[0]
     false_negative, true_positive = matrix[1]
+    # Visualization 4: Confusion matrix
+    plt.figure(figsize=(7, 5))
+    ConfusionMatrixDisplay(
+        confusion_matrix=matrix,
+        display_labels=["Legitimate", "Spam"]
+    ).plot(cmap="Blues", ax=plt.gca())
+    plt.title("YouTube Spam Classifier - Confusion Matrix")
+    plt.tight_layout()
+    plt.show()
     print("Legitimate comments correctly kept (TN):", int(true_negative))
     print("Legitimate comments flagged as spam (FP):", int(false_positive))
     print("Spam comments missed (FN):", int(false_negative))
