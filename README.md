@@ -149,6 +149,28 @@ Four charts are generated using Matplotlib to help explain the dataset and model
 
 The visualizations use the existing calculated results without changing the preprocessing, model training, or prediction accuracy.
 
+## Statistical analysis (`statistical_analysis.py`)
+
+A separate module. It reuses the main script's NLTK cleaning, seed 42 and 75 / 25 pandas split, and does not change any result of the main script (it re-checks them: 87.49% CV, 89.29% test).
+
+```bash
+python statistical_analysis.py
+```
+
+| Question | Raw counts | TF-IDF |
+| --- | ---: | ---: |
+| 5-fold CV mean ± std (seed 42) | 87.79% ± 3.58 | 87.49% ± 4.92 |
+| 95% t-interval of the CV mean | 83.3 – 92.2% | 81.4 – 93.6% |
+| Test accuracy (seed 42) | 91.07% | 89.29% |
+| Recall: legitimate / spam | 0.94 / 0.89 | 0.81 / 0.95 |
+| Test accuracy over 30 shuffles: mean (min – max) | 88.36% (79.5 – 94.6) | 86.49% (80.4 – 92.9) |
+
+- **Feature scaling.** On this file raw counts score higher than TF-IDF. TF-IDF was better in only 4 of 30 shuffles (paired t-test p < 0.0001; indicative, as the shuffles reuse the same 448 comments). TF-IDF also shifts the errors: it catches more spam but blocks more real comments. A likely reason is that Multinomial Naive Bayes is built for counts, and TF-IDF normalization shrinks every word inside the long spam comments.
+- **Variance.** One 112-comment test set moves by about 0.9 points per comment, and TF-IDF test accuracy ranges from 80.4% to 92.9% across shuffles, so differences of 1–2 points between single runs are noise.
+- **Feature weights.** 8 of the top 10 spam words are the same with either representation (check, url, youtub, subscrib, channel, call, pleas, new). TF-IDF adds playlist and video; raw counts add start and work.
+
+Charts: `figures/scaling_effect.png`, `figures/stability_over_shuffles.png`. Full output: `figures/statistical_analysis_output.txt`.
+
 ## What to say in the conclusion
 
 Spam here is self-promotion: check, subscribe, channel, playlist, link. Real comments talk about the song and the artists. Test accuracy is 89.29%, close to the 87.49% cross-validation mean. The model still blocks some real comments, and it cannot tell “the story in this video” from “check out this video” once both are reduced to the stem `video`.
@@ -180,6 +202,8 @@ The assignment numbers bag of words and TF-IDF before the split, so the vocabula
 | `Youtube04-Eminem.csv` | the group's data |
 | `report.md` | the same report, in Markdown |
 | `Report - YouTube Spam Classifier.docx` | the report to hand in, in Word |
-| `Slides - YouTube Spam Classifier.pptx` | the 12 slides for the 10-minute demo |
-| `requirements.txt` | pandas, numpy, nltk, scikit-learn, matplotlib |
+| `Slides - YouTube Spam Classifier.pptx` | the 17 slides for the demo |
+| `statistical_analysis.py` | raw counts vs TF-IDF, variance, precision / recall / F1, feature weights |
+| `figures/` | charts and output of `statistical_analysis.py` |
+| `requirements.txt` | pandas, numpy, nltk, scikit-learn, scipy, matplotlib |
 | `README.md` | this explanation |
