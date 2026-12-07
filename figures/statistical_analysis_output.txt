@@ -1,0 +1,51 @@
+
+========================================================================
+1-3. Raw counts vs TF-IDF on the team's split (seed 42)
+========================================================================
+
+Raw counts
+  CV folds          : [89.71 89.55 91.04 86.57 82.09]
+  CV mean +/- std   : 87.79% +/- 3.58 points
+  95% t-interval    : 83.34% to 92.24%
+  Test accuracy     : 91.07%
+  legitimate (0)  precision 0.87  recall 0.94  F1 0.90
+  spam (1)        precision 0.95  recall 0.89  F1 0.92
+
+TF-IDF
+  CV folds          : [89.71 86.57 94.03 86.57 80.6 ]
+  CV mean +/- std   : 87.49% +/- 4.92 points
+  95% t-interval    : 81.38% to 93.60%
+  Test accuracy     : 89.29%
+  legitimate (0)  precision 0.93  recall 0.81  F1 0.87
+  spam (1)        precision 0.87  recall 0.95  F1 0.91
+
+Sanity check vs main script: CV mean 87.49% (expected 87.49%), test 89.29% (expected 89.29%)
+
+========================================================================
+2b. Stability over 30 different shuffles
+========================================================================
+Raw counts  test accuracy mean 88.36%  std 3.47  min 79.46%  max 94.64%
+TF-IDF      test accuracy mean 86.49%  std 3.93  min 80.36%  max 92.86%
+TF-IDF minus raw counts: mean -1.87 points; TF-IDF better in 4 of 30 shuffles
+Paired t-test: t = -5.05, p < 0.0001
+(Note: the 30 shuffles reuse the same 448 comments, so they are not fully independent; treat the p-value as indicative.)
+
+========================================================================
+4. Feature weights: top 10 spam words, counts vs TF-IDF
+========================================================================
+Rank Raw counts      TF-IDF          
+1    check           check           
+2    url             youtub          
+3    youtub          subscrib        
+4    subscrib        channel         
+5    channel         url             
+6    call            pleas           
+7    pleas           new             
+8    start           playlist        
+9    work            call            
+10   new             video           
+Words in both top-10 lists (8): ['call', 'channel', 'check', 'new', 'pleas', 'subscrib', 'url', 'youtub']
+Only with raw counts: ['start', 'work']
+Only with TF-IDF   : ['playlist', 'video']
+
+Charts saved to: C:\Users\eliye\Downloads\Introduction to AI\NLP Project\repo\figures
