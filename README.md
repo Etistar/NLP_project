@@ -112,6 +112,32 @@ Legitimate words: `fox`, `megan`, `charli`, `lost`, `best`, `billion`, `ever`, `
 
 The fourth sentence is a real reaction, but `video` is a spam word in this file, so the bag-of-words model flags it. Full discussion is in `report.md`.
 
+### 11B — Additional comment testing
+
+Six additional comments (4 legitimate and 2 spam) were tested
+using the existing trained classifier.
+
+| Expected | Predicted | Spam probability | Comment |
+| --- | --- | ---: | --- |
+| legitimate | legitimate | 46.0% | Eminem's lyrics are still meaningful after all these years. |
+| legitimate | legitimate | 44.9% | Rihanna's voice makes this song unforgettable. |
+| legitimate | legitimate | 49.9% | This video deserves millions of views. |
+| legitimate | spam | 73.2% | I subscribed to Eminem's official channel years ago. |
+| spam | spam | 89.6% | Subscribe to my channel and get 1,000 free followers! |
+| spam | spam | 80.5% | Earn money from home. Visit my profile for details! |
+
+**Additional testing accuracy: 5/6 (83.33%).**
+
+**Combined comment testing: 10/12 (83.33%).**
+
+The fourth comment was incorrectly classified as spam, likely
+because it contains words such as subscribe and channel.
+The third comment was correctly classified, but its spam
+probability was very close to 50%.
+
+These results show that the bag-of-words model has difficulty
+understanding the context of certain words. The original
+model training and held-out test accuracy remain unchanged.
 ## Data visualization
 
 Four charts are generated using Matplotlib to help explain the dataset and model performance:
@@ -126,6 +152,11 @@ The visualizations use the existing calculated results without changing the prep
 ## What to say in the conclusion
 
 Spam here is self-promotion: check, subscribe, channel, playlist, link. Real comments talk about the song and the artists. Test accuracy is 89.29%, close to the 87.49% cross-validation mean. The model still blocks some real comments, and it cannot tell “the story in this video” from “check out this video” once both are reduced to the stem `video`.
+
+The additional testing produced 5 correct predictions out of
+6, bringing the combined result to 10 out of 12 (83.33%).
+These examples further demonstrate the limitations of
+word-based classification.
 
 ## For the 10-minute presentation
 
